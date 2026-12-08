@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>分数マスター | Smile Sun Games</title>
+<style>
+:root{--ink:#1f2a5a;--y:#ffd84d;--y2:#ffe98a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--y2);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:800;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+#app{height:100dvh;overflow:auto;background:
+ linear-gradient(90deg,#0000 calc(100% - 2px),#f2c93522 0) 0 0/48px 48px,
+ linear-gradient(#0000 calc(100% - 2px),#f2c93522 0) 0 0/48px 48px,var(--y2);padding:env(safe-area-inset-top) 3vw env(safe-area-inset-bottom)}
+.screen{max-width:1100px;margin:0 auto;padding:12px 0 18px}
+.logo{display:inline-flex;align-items:center;gap:8px;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:4px 14px 4px 8px;font-size:18px;box-shadow:0 4px 0 var(--ink)}
+.logo svg{width:34px;height:34px}
+.top{display:flex;justify-content:center;margin-bottom:6px}
+h1.title{margin:6px 0 14px;text-align:center;font-size:clamp(40px,7vw,68px);letter-spacing:.06em;color:#fff;-webkit-text-stroke:0;text-shadow:3px 0 var(--ink),-3px 0 var(--ink),0 3px var(--ink),0 -3px var(--ink),3px 3px var(--ink),-3px -3px var(--ink),3px -3px var(--ink),-3px 3px var(--ink),0 8px 0 var(--ink)}
+.title-wrap{position:relative}
+.title-wrap .mini-sun{position:absolute;right:2%;top:-34px;width:clamp(56px,8vw,84px);transform:rotate(8deg)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stage{display:flex;flex-direction:column;text-align:center;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:0 0 12px;box-shadow:0 7px 0 var(--ink);overflow:hidden}
+.stage:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.pic{height:110px;display:flex;align-items:center;justify-content:center;border-bottom:4px solid var(--ink)}
+.s1 .pic{background:#cfeeff}.s2 .pic{background:#ffd9e0}.s3 .pic{background:#e2dcff}.s4 .pic{background:#d3f5d9}
+.sno{margin:10px auto 2px;font-size:14px;background:var(--ink);color:#fff;border-radius:10px;padding:1px 10px}
+.snm{white-space:nowrap;font-size:clamp(16px,1.9vw,21px);line-height:1.25;padding:0 6px}
+.sds{font-size:13px;margin:4px 0 8px;padding:0 6px;color:#3d4a7a}
+.mt{display:flex;width:130px;height:30px;border:3px solid var(--ink);border-radius:5px;overflow:hidden}.mt i{flex:1;border-right:2px solid var(--ink)}.mt i:last-child{border:0}
+.mb{width:56px;height:70px;border:4px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:#fff;position:relative;overflow:hidden}.mb b{position:absolute;left:0;right:0;bottom:0;height:70%;background:#6cc8f2;border-top:3px solid #2f93c6}
+.ml{width:140px;height:5px;background:var(--ink);position:relative}.ml i{position:absolute;top:-7px;width:3px;height:19px;background:var(--ink)}.ml u{position:absolute;top:-9px;width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:#ffca4c;margin-left:-10px}
+.pm{font-size:36px;font-weight:1000;display:flex;gap:10px;align-items:center}.pm span{width:44px;height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:grid;place-items:center}
+.note{text-align:center;margin:18px 0 0;font-size:15px}
+.gh{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.btn{background:#fff;border:3px solid var(--ink);border-radius:13px;padding:8px 14px;font-weight:900;font-size:16px;box-shadow:0 4px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--y)}
+.sname{flex:1;font-size:20px;font-weight:1000}
+.prog{display:flex;align-items:center;gap:8px;min-width:180px}
+.track{height:14px;flex:1;border:3px solid var(--ink);border-radius:20px;background:#fff;overflow:hidden}.fill{height:100%;width:0;background:#4cc36f;transition:width .3s}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:22px;padding:16px 20px;box-shadow:0 7px 0 var(--ink)}
+.kick{font-size:14px;color:#3d4a7a}
+.q{font-size:clamp(20px,2.6vw,28px);line-height:1.45;font-weight:1000;margin:4px 0 6px}
+.vis{min-height:100px;display:flex;align-items:center;justify-content:center;margin:4px auto 10px}
+.dg{width:min(700px,100%);text-align:center}
+.cap{font-size:15px;margin-bottom:6px}
+.whole{display:flex;align-items:flex-end;font-size:14px;margin-top:2px}.whole i{flex:1;height:9px;border:3px solid var(--ink);border-bottom:0;margin:0 0 -0px}.whole b{padding:0 8px}
+.whole{margin-bottom:3px}
+.tape{display:flex;height:46px;border:3px solid var(--ink);border-radius:7px;overflow:hidden;background:#fff}
+.part{flex:1;border-right:2px solid var(--ink)}.part:last-child{border:0}
+.blue{background:#79cdf3}.gold{background:#ffd36b}.cut{background:repeating-linear-gradient(135deg,#f6a9b8 0 6px,#fff 6px 12px)}
+.leg{font-size:13px;margin-top:6px;display:flex;justify-content:center;gap:16px}
+.dot{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:4px}
+.nl{width:min(620px,94%);position:relative;padding:22px 0 30px}.line{height:5px;background:var(--ink);position:relative}
+.tick{position:absolute;top:-8px;width:3px;height:21px;background:var(--ink);transform:translateX(-50%)}
+.tl{position:absolute;top:20px;transform:translateX(-50%);font-size:18px;font-weight:1000}
+.pt{position:absolute;top:-10px;width:24px;height:24px;border:3px solid var(--ink);border-radius:50%;background:#ff7a9a;transform:translateX(-50%)}
+.bk{width:120px;height:120px;border:5px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;position:relative;overflow:hidden;background:#f8fdff;margin:0 auto}
+.wt{position:absolute;bottom:0;left:0;right:0;background:#7bcff4;border-top:3px solid #3a9fd1}
+.mk{position:absolute;right:0;width:20px;height:2px;background:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:740px;margin:8px auto}
+.opt{position:relative;min-height:62px;background:#fff;border:4px solid var(--ink);border-radius:16px;box-shadow:0 5px 0 var(--ink);font-size:clamp(20px,2.4vw,28px);font-weight:1000}
+.opt:active{transform:translateY(3px)}
+.opt:disabled{opacity:1}
+.opt.ok{background:#c9f5d4;border-color:#1c8a45;box-shadow:0 5px 0 #1c8a45}
+.opt.ng{background:#ffdfe4;border-color:#d0465e;box-shadow:0 5px 0 #d0465e}
+.fb{min-height:30px;text-align:center;font-size:19px;font-weight:1000;margin:8px 0 2px}.good{color:#13803f}.bad{color:#c23a54}
+.ex{max-width:740px;margin:4px auto;padding:9px 12px;background:#fff3c4;border:3px solid var(--ink);border-radius:14px;text-align:center;font-size:16px}
+.hintbox{max-width:740px;margin:6px auto;padding:9px 12px;background:#e8f7ff;border:3px dashed var(--ink);border-radius:14px;text-align:center;font-size:16px}
+.ctl{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.star{position:fixed;z-index:999;font-size:28px;pointer-events:none;animation:star .85s ease-out forwards}
+@keyframes star{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(240deg);opacity:0}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .12em;font-size:.95em}.fr i{font-style:normal;padding:0 .18em}.fr i:first-child{border-bottom:.1em solid currentColor}
+.q{line-height:1.7}
+.nl{width:min(640px,94%);padding:58px 0 62px;margin:0 auto}.line{height:6px;border-radius:3px}
+.tick{width:4px;top:-9px;height:24px}.tick.big{top:-16px;height:38px}
+.tl{font-size:24px}.tl.up{top:-54px}.tl.lo{top:26px}
+.pt{top:-11px;width:28px;height:28px;z-index:2}.pl{position:absolute;top:-62px;transform:translateX(-50%);font-size:22px;font-weight:1000}
+.ar{position:absolute;top:12px;transform:translateX(-50%);text-align:center;font-size:30px;line-height:1.05;color:#d0465e;font-weight:1000}
+.chip{display:inline-flex;align-items:center;padding:2px 14px;border:4px solid var(--ink);border-radius:12px}
+.expr{font-size:clamp(30px,5vw,44px);font-weight:1000;margin:2px 0 4px}.bx{display:inline-block;width:1.3em;height:1.3em;line-height:1.2em;border:4px solid var(--ink);border-radius:8px;background:#fff8d9;vertical-align:middle;margin:0 .2em}
+.as{position:relative;margin:0 26px;height:200px}.as>span{position:absolute;transform:translateX(-50%);font-weight:1000;font-size:24px;line-height:1.1;white-space:nowrap}
+.qm{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:4px solid var(--ink);border-radius:50%;background:#fff;font-style:normal;font-size:22px;display:grid;place-items:center;z-index:3}
+.whole{align-items:center!important;font-size:18px;margin-bottom:4px}
+.whole i{flex:1;height:18px!important;border:0!important;margin:0!important;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat}
+.whole i:first-child{border-left:3px solid var(--ink)!important}.whole i:last-child{border-right:3px solid var(--ink)!important}
+.whole b{padding:0 10px;line-height:1}
+.gwrap{display:flex;gap:10px;align-items:flex-start}.gwrap .panel{flex:1;min-width:0}
+.tw{position:relative;flex:none;width:62px;height:300px}.tw .blk{position:absolute;left:3px;right:3px;height:20px;border:3px dashed #c3c9e0;border-radius:4px}
+.tw .blk.on{border:3px solid var(--ink);box-shadow:inset 0 -5px 0 #0002}.tw .blk.new{animation:drop .5s}
+.tsun{position:absolute;left:3px;width:56px;height:56px}.tsun svg{width:56px;height:56px}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0}60%{opacity:1}100%{transform:none}}
+.streak{background:#fff8d9;border:3px solid var(--ink);border-radius:14px;padding:3px 10px;font-size:16px;font-weight:1000}
+.resrow{display:flex;gap:14px;align-items:center;justify-content:center}.rleft{flex:1}
+.opts.n5{grid-template-columns:repeat(5,1fr);max-width:900px}.opts.n5 .opt{font-size:clamp(18px,2.2vw,26px);padding:2px}
+@media(max-width:820px){.opts.n5{grid-template-columns:repeat(3,1fr)}}
+.ex{line-height:1.5}
+.s5 .pic{background:linear-gradient(135deg,#ffe98a,#fff3c4)}
+.mix{display:grid;grid-template-columns:repeat(2,36px);gap:6px}.mix i{height:36px;border:3px solid var(--ink);border-radius:8px}
+.pgn{margin:auto auto 0;font-size:12px;background:#fff3c4;border:2px solid var(--ink);border-radius:10px;padding:1px 8px;display:inline-block}
+.stage{font-size:15px}
+.learn{display:flex;align-items:center;gap:12px;width:100%;max-width:720px;margin:0 auto 14px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px 16px;box-shadow:0 6px 0 var(--ink);text-align:left}
+.learn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.q2 svg{width:40px;height:40px}.q2{font-size:30px;width:54px;height:54px;display:grid;place-items:center;background:var(--y);border:4px solid var(--ink);border-radius:12px;flex:none}
+.lt b{display:block;font-size:clamp(20px,2.6vw,26px)}.lt small{font-size:13px;color:#3d4a7a}
+.lchips{margin:0 0 8px;font-size:15px;min-height:30px}.chip2{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:1px 10px;margin:0 4px;font-size:16px;background:#fff8d9}.chip2.big{font-size:24px;padding:3px 14px}
+.lfig{min-height:170px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:14px;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 var(--ink)}
+.dlg{position:relative;background:#fff8d9;border:4px solid var(--ink);border-radius:18px;padding:10px 16px 14px;min-height:130px;box-shadow:0 6px 0 var(--ink)}
+.who{display:flex;align-items:center;gap:8px;margin-bottom:2px}.who svg{width:44px;height:44px}.who b{background:var(--ink);color:#fff;border-radius:10px;padding:1px 10px;font-size:14px}.who small{margin-left:auto;font-size:13px;color:#3d4a7a}
+.ltxt{font-size:clamp(19px,2.4vw,25px);line-height:1.7;font-weight:900;padding-right:24px}
+.blink{position:absolute;right:14px;bottom:8px;font-size:18px;animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
+.bfw{display:flex;align-items:center;gap:14px;margin-bottom:10px}.fr.big{font-size:72px;line-height:1.05}.fr.big i.nm{color:#2f93c6}.fr.big i.dm{color:#d0465e}.fr.big i.dim{color:#bbb}
+.lbs{display:flex;flex-direction:column;gap:44px}.lb{font-size:20px}.lb.n{color:#2f93c6}.lb.d{color:#d0465e}.lb.off{visibility:hidden}
+.adv{background:#e8f7ff;border:3px dashed var(--ink);border-radius:14px;padding:8px 12px;margin:8px 0;font-size:16px;line-height:1.6}.adv .btn{margin:4px;padding:6px 12px;font-size:15px}
+.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.08)}}
+.res{max-width:640px;margin:20px auto;background:#fff;border:4px solid var(--ink);border-radius:24px;padding:20px;text-align:center;box-shadow:0 8px 0 var(--ink)}
+.rt{font-size:30px;font-weight:1000;margin:0}
+.sunrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.sunrow svg{width:110px;height:110px;flex:none}
+.bub{position:relative;background:#fff8d9;border:4px solid var(--ink);border-radius:18px;padding:12px 16px;font-size:20px;font-weight:1000;text-align:left;max-width:310px}
+.bub:before{content:"";position:absolute;left:-16px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid var(--ink);border-left:0}
+.rank{width:96px;height:96px;margin:6px auto;border:5px solid var(--ink);border-radius:20px;background:var(--y);display:grid;place-items:center;font-size:46px;font-weight:1000;box-shadow:0 5px 0 var(--ink)}
+.sc{margin:6px 0 12px;font-size:17px}
+.acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}.s5{grid-column:1/-1}.opts{gap:8px}.sunrow{flex-direction:column}.bub:before{display:none}}
+</style></head><body><div id="app">
+
+<section id="home" class="screen">
+ <div class="top"><div class="logo"><span id="logoSun"></span>Smile Sun Games</div></div>
+ <div class="title-wrap"><h1 class="title">分数マスター</h1><span class="mini-sun" id="miniSun"></span></div>
+<button class="learn" onclick="startLearn()"><span class="q2" id="qsun"></span><span class="lt"><b>まずはここを読もう</b><small>分数・分母・分子を おぼえよう</small></span></button>
+ <div class="grid">
+  <button class="stage s1" onclick="startStage(0)"><div class="pic"><div class="mt"><i style="background:#79cdf3"></i><i style="background:#79cdf3"></i><i></i></div></div><div class="sno">STAGE 01</div><div class="snm">分けて<br>あらわそう</div><div class="sds">1mを同じ長さに分けるよ</div><div class="pgn">📖 教科書 p.39〜41</div></button>
+  <button class="stage s2" onclick="startStage(1)"><div class="pic"><div class="mb"><b></b></div></div><div class="sno">STAGE 02</div><div class="snm">水のかさを<br>あらわそう</div><div class="sds">1Lを分けて考えるよ</div><div class="pgn">📖 教科書 p.42</div></button>
+  <button class="stage s3" onclick="startStage(2)"><div class="pic"><div class="ml"><i style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i><u style="left:50%"></u></div></div><div class="sno">STAGE 03</div><div class="snm">分数の<br>大きさ</div><div class="sds">どちらが大きいかな？</div><div class="pgn">📖 教科書 p.43〜45</div></button>
+  <button class="stage s4" onclick="startStage(3)"><div class="pic"><div class="pm"><span>＋</span><span>－</span></div></div><div class="sno">STAGE 04</div><div class="snm">分数の<br>たし算・ひき算</div><div class="sds">同じ分母のけいさん</div><div class="pgn">📖 教科書 p.46〜47</div></button>
+  <button class="stage s5" onclick="startStage(4)"><div class="pic"><div class="mix"><i style="background:#79cdf3"></i><i style="background:#ff9bb0"></i><i style="background:#b9a8ff"></i><i style="background:#7bd88f"></i></div></div><div class="sno">STAGE 05</div><div class="snm"><br>ごちゃまぜ</div><div class="sds">ぜんぶの ステージから 出るよ！</div><div class="pgn">📖 教科書 p.39〜47</div></button>
+ </div>
+ <p class="note">わからないときは ヒントを見てもいいよ！</p>
+</section>
+
+<section id="game" class="screen hidden">
+ <div class="gh"><button class="btn" onclick="goHome()">← もどる</button><div id="sname" class="sname"></div><div class="prog"><div class="track"><div id="fill" class="fill"></div></div><b id="cnt">1 / 12</b></div><span id="streak" class="streak hidden"></span></div>
+ <div class="gwrap"><div class="panel"><div id="kick" class="kick"></div><p id="q" class="q"></p><div id="vis" class="vis"></div><div id="opts" class="opts"></div><div id="fb" class="fb" aria-live="polite"></div><div id="ex" class="ex hidden"></div><div id="hb" class="hintbox hidden"></div>
+ <div class="ctl"><button id="hbtn" class="btn" onclick="showHint()">💡 ヒント</button><button id="nbtn" class="btn y hidden" onclick="nextQ()">つぎへ →</button></div></div><div id="gtower" class="tw"></div></div>
+</section>
+
+<section id="learn" class="screen hidden">
+ <div class="gh"><button class="btn" onclick="goHome()">← もどる</button><div class="prog" style="margin-left:auto;min-width:0"><b id="lcnt">1 / 14</b></div><div class="sname" style="flex-basis:100%;order:3">まずはここを読もう</div></div>
+ <div id="lchips" class="lchips"></div>
+ <div id="lfig" class="lfig"></div>
+ <div class="dlg"><div class="who"><span id="lsun"></span><b>サンくん</b><small id="lpg"></small></div><div id="ltxt" class="ltxt"></div><span class="blink">▼</span></div>
+ <div class="ctl"><button id="lprev" class="btn" onclick="lprev()">◀ まえへ</button><button id="lnext" class="btn y" onclick="lnext()">つぎへ ▶</button></div>
+</section>
+<section id="result" class="screen hidden"><div class="res"><div class="resrow"><div class="rleft"><p class="rt">ステージ クリア！</p>
+ <div class="sunrow"><span id="rsun"></span><div id="msg" class="bub"></div></div><div id="adv" class="adv hidden"></div>
+ <div id="rank" class="rank">SS</div><div id="sc" class="sc"></div>
+ <div class="acts"><button class="btn" onclick="startStage(si)">もういちど</button><button class="btn y" onclick="goHome()">ステージえらびへ</button></div></div><div id="rtower" class="tw"></div></div></div></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const F=t=>t.replace(/(\d+)\/(\d+)/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+function sun(){return '<svg viewBox="0 0 100 100"><g stroke="#1f2a5a" stroke-width="5" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="50" y1="6" x2="50" y2="16" transform="rotate(${a} 50 50)"/>`).join('')+'</g><circle cx="50" cy="50" r="30" fill="#ffcf2e" stroke="#1f2a5a" stroke-width="5"/><circle cx="40" cy="46" r="4" fill="#1f2a5a"/><circle cx="60" cy="46" r="4" fill="#1f2a5a"/><path d="M38 58q12 12 24 0" fill="none" stroke="#1f2a5a" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="57" r="4" fill="#ff8aa0"/><circle cx="68" cy="57" r="4" fill="#ff8aa0"/></svg>'}
+$("logoSun").innerHTML=sun();$("miniSun").innerHTML=sun();$("rsun").innerHTML=sun();$("lsun").innerHTML=sun();$("qsun").innerHTML=sun();
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const eq=(a,b)=>a[0]*b[1]===b[0]*a[1];
+const fs=(p,u)=>p[0]===p[1]?"1"+u:p[0]+"/"+p[1]+u;
+// pool: [分子,分母,まちがいの説明,(true=分子>分母でもOK)]
+function opts(c,pool,u,imp,N=5){const o=[c],w={};
+ for(const p of sh(pool)){if(p[0]<1||p[1]<1||(p[0]>p[1]&&!imp&&!p[3]))continue;if(o.every(x=>!eq(x,p))){o.push(p);if(p[2])w[fs(p,u)]=p[2]}if(o.length===N)break}
+ let g=0;while(o.length<N&&g++<60){const p=[R(1,6),R(7,10)];if(o.every(x=>!eq(x,p)))o.push(p)}
+ const r=o.map(p=>fs(p,u));r.w=w;return r}
+function mkO(c,list,N=5){const o=[c],w={};for(const [t,y] of sh(list)){if(!o.includes(t)){o.push(t);w[t]=y}if(o.length===N)break}
+ let g=0;while(o.length<N&&g++<30){const t=`${R(1,9)}こ分`;if(!o.includes(t))o.push(t)}o.w=w;return o}
+function build(slots){const seen=new Set(),out=[];for(const s of slots){let q,g=0;do{q=s()}while(seen.has(q.q+q.n+q.f+(q.g||""))&&g++<80);seen.add(q.q+q.n+q.f+(q.g||""));out.push(q)}return out}
+const cntO=(k,n)=>mkO(`${k}こ分`,[[`${n}こ分`,`分子の ${k} が「何こ分か」だよ。分母の ${n} は 分けた数。`],[`${n-k}こ分`,`のこりの数だよ。分子の ${k} がそのまま こ分の数。`],[`${k+1}こ分`,`分子の ${k} がそのまま こ分の数だよ。`],[`${k-1}こ分`,`分子の ${k} がそのまま こ分の数だよ。`],[`1こ分`,`1/${n}が ${k}つ分だよ。分子を見よう。`]]);
+function mk1(){const T=(n,f,q,h,e,o)=>({q,t:"tape",u:"m",n,f,o,h,e});
+ const unit=()=>{const n=R(2,7);return T(n,1,`1mのテープを、同じ長さに${n}つに分けました。1つ分の長さは何mですか。`,"1mを何こに分けたかな？ 分けた数が分母になるよ。",`${n}つに分けた1つ分だから 1/${n}m だよ。`,opts([1,n],[[n,1,`分子と分母が ぎゃくだよ。分母は「分けた数」${n}。`,true],[1,n+1,`分けた数は ${n}つ。分母は ${n} だよ。`],[1,n-1,`線の数ではなく「分けた数」${n}が分母だよ。`],[1,n+2,`分けた数は ${n}つ。分母は ${n} だよ。`],[2,n,`色のついた所は 1こ分。分子は 1 だよ。`]],"m"))};
+ const kn=()=>{const n=R(3,7),k=R(2,n-1);return T(n,k,`1mのテープを、同じ長さに${n}つに分けました。色のついた${k}つ分の長さは何mですか。`,`1/${n}mが何こ分かな？ 色のついたところを数えよう。`,`1/${n}mが${k}こ分だから ${k}/${n}m だよ。`,opts([k,n],[[n,k,`分子と分母が ぎゃくだよ。分母は分けた数 ${n}、分子は色のついた数 ${k}。`,true],[1,n,`色のついた所は ${k}こ分。分子は ${k} だよ。`],[n-k,n,`色のついていない所を数えているよ。ついている所は ${k}こ分。`],[k,n+1,`分けた数は ${n}つ。分母は ${n} だよ。`],[k,n-1,`分けた数は ${n}つ。分母は ${n} だよ。`],[k+1,n,`色のついた所を数えなおそう。${k}こ分だよ。`],[k-1,n,`色のついた所を数えなおそう。${k}こ分だよ。`]],"m"))};
+ const cnt=()=>{const n=R(5,8),k=R(2,n-1);return T(n,k,`${k}/${n}mは、1/${n}mの何こ分ですか。`,"分子の数は、1/"+n+"mが何こ分かを あらわしているよ。図の色のついたところも見よう。",`${k}/${n}mは 1/${n}mが${k}こ分だよ。`,cntO(k,n))};
+ const whole=()=>{const n=R(3,7);return T(n,n,`1mのテープを、同じ長さに${n}つに分けました。${n}つ分ぜんぶの長さは何mですか。`,`${n}つに分けたものを ぜんぶあわせると、もとの長さにもどるよ。`,`${n}つ分ぜんぶで、もとの1mと同じ長さだよ。${n}/${n}m=1m だよ。`,opts([n,n],[[1,n,`1こ分だけだよ。ぜんぶ(${n}こ分)で もとの長さ 1m。`],[n-1,n,`${n-1}こ分だけだよ。ぜんぶで ${n}こ分。`],[n,1,`分子と分母が ぎゃくだよ。${n}/${n}=1m。`,true],[n+1,n,`${n}こ分で ぴったり 1m。それより長くならないよ。`,true],[n,n+1,`ぜんぶで ${n}こ分。${n}/${n}だよ。`]],"m"))};
+ return build([unit,unit,kn,kn,kn,kn,kn,kn,kn,cnt,cnt,whole])}
+function mk2(){const W=(n,f,q,h,e,o)=>({q,t:"water",n,f,o,h,e}),N=()=>sh([10,10,4,3,5])[0],N2=()=>sh([10,10,4,5])[0];
+ const U=()=>{const n=N();return W(n,1,`1Lますを${n}こに同じように分けました。水は1こ分です。かさは何Lですか。`,"1Lを何こに分けたかな？ 水は何こ分かな？",`${n}こに分けた1こ分だから 1/${n}L だよ。`,opts([1,n],[[n,1,`分子と分母が ぎゃくだよ。分母は 分けた数 ${n}。`,true],[1,n+1,`分けた数は ${n}こ。分母は ${n} だよ。`],[1,n-1,`分けた数は ${n}こ。分母は ${n} だよ。`],[n-1,n,`水は 1こ分だけだよ。分子は 1。`],[2,n,`水は 1こ分だけだよ。分子は 1。`]],"L"))};
+ const pool=(n,k)=>[[n,k,`分子と分母が ぎゃくだよ。分母は 分けた数 ${n}、分子は 水の こ分 ${k}。`,true],[n-k,n,`水が入っていない所を数えているよ。水は ${k}こ分。`],[1,k,`分母は 1Lを分けた数 ${n} だよ。`],[1,n,`水は ${k}こ分だよ。分子は ${k}。`],[k,n+1,`1Lを ${n}こに分けているよ。分母は ${n}。`],[k,n-1,`1Lを ${n}こに分けているよ。分母は ${n}。`],[k+1,n,`水の目もりを数えなおそう。${k}こ分だよ。`],[k-1,n,`水の目もりを数えなおそう。${k}こ分だよ。`]];
+ const F=()=>{const n=N2(),k=R(2,n-1);return W(n,k,"水のかさは何Lですか。図を見て答えましょう。","1Lますの目もりは、ぜんぶで何こあるかな？ 水は目もり何こ分かな？",`${n}こに分けた${k}こ分だから ${k}/${n}L だよ。`,opts([k,n],pool(n,k),"L"))};
+ const K=()=>{const n=N(),k=R(2,n-1);return W(n,k,`1/${n}Lの${k}こ分の水があります。かさは何Lですか。`,`1/${n}Lが何こ分かな？ 水の高さを見て数えよう。`,`1/${n}Lが${k}こ分だから ${k}/${n}L だよ。`,opts([k,n],pool(n,k),"L"))};
+ const C=()=>{const n=N2(),k=R(2,n-1);return W(n,k,`${k}/${n}Lは、1/${n}Lの何こ分ですか。`,"分子の数を見よう。水の図も見てみよう。",`${k}/${n}Lは 1/${n}Lが${k}こ分だよ。`,cntO(k,n))};
+ return build([U,U,F,K,F,K,F,K,C,F,K,C])}
+function mk3(){
+ const line=()=>{const n=R(4,9),k=R(2,n-1);return{q:`0から1までを${n}つに同じように分けました。やじるし(↑)のところは、どんな分数ですか。`,t:"line",n,f:k,o:opts([k,n],[[n,k,`分子と分母が ぎゃくだよ。分母は 分けた数 ${n}、分子は 目もりの数 ${k}。`,true],[k,n-1,`0から1を ${n}こに分けているよ。分母は ${n}。`],[k,n+1,`0から1を ${n}こに分けているよ。分母は ${n}。`],[n-k,n,`右(1)から数えているよ。0から ${k}こ分。`],[k-1,n,`0から目もりを数えなおそう。${k}こ分だよ。`],[k+1,n,`0から目もりを数えなおそう。${k}こ分だよ。`]],""),h:"0から1までは、いくつに分けてあるかな？ やじるしは目もり何こ分かな？",e:`1/${n}が${k}こ分のところだから ${k}/${n} だよ。`}};
+ const line2=()=>{const n=R(3,6),k=R(n+1,2*n-1);return{q:`0から1までを${n}つに同じように分けた目もりが、2までつづいています。やじるし(↑)のところは、どんな分数ですか。`,t:"line",n,m:2,f:k,o:opts([k,n],[[k-1,n,`1/${n}が ${k}こ分のところだよ。数えなおそう。`],[k+1,n,`1/${n}が ${k}こ分のところだよ。数えなおそう。`],[n,n,`${n}/${n}は 1 のところ。やじるしは もっと右だよ。`],[k,n+1,`分母は 分けた数 ${n} だよ。`],[n,k,`分子と分母が ぎゃくだよ。分母は ${n}。`,true]],"",true),h:`1/${n}が何こ分かな？ 1のところは${n}こ分だよ。そこからさらに数えよう。`,e:`1/${n}が${k}こ分のところだから ${k}/${n} だよ。`}};
+ const tape=()=>{const n=R(3,8),k=R(2,n-1);return{q:`1/${n}を${k}こあつめた数は、どんな分数ですか。`,t:"tape",u:"",n,f:k,o:opts([k,n],[[n,k,`分子と分母が ぎゃくだよ。1/${n}の ${n} は 分母。${k}こ分は 分子。`,true],[k,n+1,`分母は 1/${n}の ${n} のままだよ。`],[n-k,n,`${k}こ分だよ。色のついた数が分子。`],[1,k,`分母は 1/${n}の ${n} のままだよ。`],[k,n-1,`分母は 1/${n}の ${n} のままだよ。`],[k+1,n,`${k}こ分だよ。数えなおそう。`]],""),h:`1/${n}が何こ分かな？ 色のついたところを数えよう。`,e:`1/${n}が${k}こ分だから ${k}/${n} だよ。`}};
+ const nn=()=>{const n=R(3,8);return{q:`${n}/${n}は、いくつですか。`,t:"tape",u:"",n,f:n,o:mkO("1",[[`${n}`,`${n}/${n}は ${n}こに分けた ${n}こ分。ぜんぶで もとの大きさ 1。`],["0",`0ではないよ。ぜんぶあわせると もとの大きさ 1。`],[`1/${n}`,`1/${n}は 1こ分。${n}こ分あつめると 1。`],[`${n-1}/${n}`,`${n-1}こ分だけだよ。${n}こ分で 1。`],[`${n+1}/${n}`,`${n}こ分で ぴったり 1 だよ。`]]),h:`${n}つに分けたものを ぜんぶあわせると、もとの大きさにもどるよ。`,e:`${n}/${n}は、1/${n}が${n}こ分。ぜんぶあわせて 1 だよ。`}};
+ const gt=()=>{const n=R(3,6),k=R(2,2*n-1),c=k>n?"1より大きい":k===n?"1と同じ":"1より小さい";const e=k>n?`${k}/${n}は1の右にあるよ。だから 1より大きいよ。`:k===n?`${n}/${n}は1と同じ場所だよ。`:`${k}/${n}は1の左にあるよ。だから 1より小さいよ。`;const o=[c,...["1より大きい","1と同じ","1より小さい"].filter(x=>x!==c)];o.w={};o.slice(1).forEach(x=>o.w[x]="やじるしが 1の右か左かを見よう。右にいくほど 大きい数。");
+  return{q:`線の上のやじるし(↑)は、1/${n}を${k}こあつめた数です。1とくらべてどうですか。`,t:"line",n,m:2,f:k,o,h:"やじるしが1の目もりより右か左かを見よう。右にいくほど大きい数だよ。",e}};
+ const lt=()=>{const n=R(5,10),k2=R(2,n-1),k1=R(1,k2-1);const o=["＜","＞","＝"];o.w={"＞":`右にある数のほうが 大きいよ。${k2}/${n}は 1/${n}が ${k2}こ分。`,"＝":`1/${n}が ${k1}こ分と ${k2}こ分。ちがう大きさだよ。`};return{q:`${k1}/${n}と${k2}/${n}の大きさをくらべます。□に入るしるしは どれですか。`,t:"cmp",n,fa:k1,fb:k2,a:`${k1}/${n}`,b:`${k2}/${n}`,o,h:`どちらも1/${n}が何こ分かな？ 線の上で右にあるほうが大きいよ。`,e:`${k1}/${n}は1/${n}が${k1}こ分、${k2}/${n}は${k2}こ分。右にある${k2}/${n}のほうが大きいから ${k1}/${n}＜${k2}/${n} だよ。`}};
+ const eqq=()=>{const n=R(5,10);const o=["＝","＞","＜"];o.w={"＞":`${n}/${n}は 1/${n}が ${n}こ分。1と同じ場所だよ。`,"＜":`${n}/${n}は 1/${n}が ${n}こ分。1と同じ場所だよ。`};return{q:`${n}/${n}と1の大きさをくらべます。□に入るしるしは どれですか。`,t:"cmp",n,fa:n,fb:n,a:`${n}/${n}`,b:"1",o,h:`1は、1/${n}が何こ分と同じかな？ 線の上の場所も見てみよう。`,e:`1は 1/${n}が${n}こ分。${n}/${n}と1は同じ大きさだから ${n}/${n}＝1 だよ。`}};
+ const pick1=()=>{const n=R(3,8);const o=["1",`${n-1}/${n}`,"同じ"];o.w={[`${n-1}/${n}`]:"1のほうが 右にあるよ。右にあるほうが大きい。","同じ":`${n-1}/${n}は 1より 1こ分 左だよ。同じではないよ。`};return{q:`1と${n-1}/${n}では、どちらが大きいですか。`,t:"cmp",n,fa:n,fb:n-1,a:"1",b:`${n-1}/${n}`,pick:1,o,h:"線の上で、右にあるのはどちらかな？ 右にあるほうが大きいよ。",e:`1は線の右はしにあるよ。1は 1/${n}が${n}こ分、${n-1}/${n}は${n-1}こ分だから、1のほうが大きいよ。`}};
+ const pick2=()=>{const n=R(5,10),x=R(1,n-1);let y=R(1,n-1);if(y===x)y=x===1?2:x-1;const mx=Math.max(x,y),mn=Math.min(x,y);const o=[`${mx}/${n}`,`${mn}/${n}`,"同じ"];o.w={[`${mn}/${n}`]:"右にあるほうが 大きいよ。",同じ:"ちがう場所だから 同じ大きさではないよ。"};return{q:`${x}/${n}と${y}/${n}では、どちらが大きいですか。`,t:"cmp",n,fa:x,fb:y,a:`${x}/${n}`,b:`${y}/${n}`,pick:1,o,h:`どちらも1/${n}が何こ分かな？ 線の上で右にあるほうが大きいよ。`,e:`${mx}/${n}は1/${n}が${mx}こ分で、右にあるよ。だから ${mx}/${n}のほうが大きいよ。`}};
+ return build([line,line,tape,nn,line2,line2,gt,lt,lt,eqq,pick1,pick2])}
+function mk4(){const U=()=>R(0,1)?"L":"m";
+ const add=one=>()=>{const n=R(3,9),u=U();let f,g;if(one){f=R(1,n-1);g=n-f}else{const s=R(2,n-1);f=R(1,s-1);g=s-f}const s=f+g;
+  const q=u==="L"?`ジュースが ${f}/${n}Lと ${g}/${n}Lあります。あわせると何Lですか。`:`${f}/${n}mと ${g}/${n}mのテープを つなぎます。ぜんぶで何mですか。`;
+  const o=one?opts([n,n],[[n,2*n,`分母は たさないよ。${n}こ分で 1${u}ぴったり。`],[n-1,n,`${f}こ分と ${g}こ分で ${n}こ分。1${u}ぴったり。`],[f,n,`${f}こ分だけを 答えているよ。あわせるよ。`],[g,n,`${g}こ分だけを 答えているよ。あわせるよ。`],[n+1,n,`${n}こ分で ぴったり 1${u}。それより多くならないよ。`,true],[1,n,`あわせると ${n}こ分だよ。`]],u):opts([s,n],[[s,2*n,`分母は たさないよ。分母は ${n} のまま。`],[f,n,`${f}こ分だけを 答えているよ。あわせて ${s}こ分。`],[g,n,`${g}こ分だけを 答えているよ。あわせて ${s}こ分。`],[s+1,n,`${f}こ分と ${g}こ分で ${s}こ分。数えなおそう。`],[s-1,n,`${f}こ分と ${g}こ分で ${s}こ分。数えなおそう。`],[n,s,`分子と分母が ぎゃくだよ。分母は ${n}。`,true]],u);
+  return{q,t:"add",u,n,f,g,o,h:one?`1/${n}${u}が何こ分と何こ分かな？ あわせると、1${u}はどうなるかな？`:`1/${n}${u}が何こ分と何こ分かな？ あわせて何こ分かな？ 分母はかわるかな？`,e:one?`1/${n}${u}が${f}こ分と${g}こ分で${n}こ分。${n}こ分で1${u}ぴったりだから 1${u} だよ。`:`1/${n}${u}が${f}こ分と${g}こ分で${s}こ分。分母の${n}はそのままだから ${s}/${n}${u} だよ。`}};
+ const sub=one=>()=>{const n=R(3,9),u=U();let f,g;if(one){f=n;g=R(1,Math.min(3,n-1))}else{f=R(2,n-1);g=R(1,f-1)}const d=f-g;
+  let q;if(one)q=u==="L"?`ジュースが 1Lあります。${g}/${n}L のむと、のこりは何Lですか。`:`1mのテープから、${g}/${n}mを切りとります。のこりは何mですか。`;
+  else q=u==="L"?(R(0,1)?`ジュースが ${f}/${n}Lあります。${g}/${n}L のむと、のこりは何Lですか。`:`水が ${f}/${n}Lあります。${g}/${n}L つかうと、のこりは何Lですか。`):(R(0,1)?`${f}/${n}mのテープから、${g}/${n}mを切りとります。のこりは何mですか。`:`${f}/${n}mのリボンから ${g}/${n}m つかいました。のこりは何mですか。`);
+  const o=one?opts([d,n],[[g,n,`とる数を 答えにしているよ。のこりは ${d}こ分。`],[n,n,`1${u}から ${g}こ分を とるよ。`],[d,n-1,`分母は ${n} のまま。ひかないよ。`],[d+1,n,`${n}こ分から ${g}こ分で ${d}こ分。数えなおそう。`],[d-1,n,`${n}こ分から ${g}こ分で ${d}こ分。数えなおそう。`],[n,d,`分子と分母が ぎゃくだよ。分母は ${n}。`,true]],u):opts([d,n],[[d,n-g,`分母は ひかないよ。分母は ${n} のまま。`],[g,n,`とる数を 答えにしているよ。のこりは ${d}こ分。`],[f+g,n,`たし算になっているよ。${f}こ分から ${g}こ分を とる。`],[f,n,`${f}こ分から ${g}こ分を とるよ。`],[d+1,n,`${f}こ分から ${g}こ分で ${d}こ分。数えなおそう。`],[d-1,n,`${f}こ分から ${g}こ分で ${d}こ分。数えなおそう。`],[n,d,`分子と分母が ぎゃくだよ。分母は ${n}。`,true]],u);
+  return{q,t:"sub",u,n,f,g,o,h:one?`1${u}は、1/${n}${u}が何こ分と同じかな？ そこから${g}こ分をとると何こ分のこるかな？`:`${f}/${n}${u}は1/${n}${u}が何こ分かな？ ${g}こ分をとると何こ分のこるかな？`,e:one?`1${u}は 1/${n}${u}が${n}こ分。${g}こ分をとると${d}こ分のこるから ${fs([d,n],u)} だよ。`:`1/${n}${u}が${f}こ分から${g}こ分をとると${d}こ分。分母の${n}はそのままだから ${fs([d,n],u)} だよ。`}};
+ return build([add(0),sub(0),add(0),sub(0),add(0),sub(0),add(0),sub(0),add(1),sub(0),add(0),sub(1)])}
+function mk5(){let out,g=0,dup;do{out=[];[[mk1,"p.39〜41"],[mk2,"p.42"],[mk3,"p.43〜45"],[mk4,"p.46〜47"]].forEach(([f,pg])=>sh(f()).slice(0,3).forEach(q=>{q.pg=pg;out.push(q)}));const k=out.map(q=>q.q+q.n+q.f+(q.g||""));dup=new Set(k).size<k.length}while(dup&&g++<30);return sh(out)}
+const stages=[{name:"STAGE 01 分けてあらわそう",pg:"p.39〜41",mk:mk1,qs:[]},{name:"STAGE 02 水のかさを あらわそう",pg:"p.42",mk:mk2,qs:[]},{name:"STAGE 03 分数の大きさ",pg:"p.43〜45",mk:mk3,qs:[]},{name:"STAGE 04 分数の たし算・ひき算",pg:"p.46〜47",mk:mk4,qs:[]},{name:"STAGE 05 ごちゃまぜ",pg:"p.39〜47",mk:mk5,qs:[]}];
+const TC=["#ffd84d","#79cdf3","#7bd88f","#ff9bb0"];
+function tower(n,nw){let h="";for(let i=0;i<12;i++)h+=`<i class="blk${i<n?" on":""}${nw&&i===n-1?" new":""}" style="bottom:${i*20}px;${i<n?"background:"+TC[i%4]:""}"></i>`;return h+`<span class="tsun" style="bottom:${n*20+2}px">${sun()}</span>`}
+function upd(nw){$("gtower").innerHTML=tower(score,nw);const s=$("streak");if(streak>=2){s.textContent=`⭐ ${streak}れんぞく！`;s.classList.remove("hidden");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}else s.classList.add("hidden")}
+let ltm=null;
+const L=()=>stages[si].qs.length;let si=0,qi=0,score=0,hinted=false,done=false,ord=[],streak=0,best=0;
+function show(id){["home","game","result","learn"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("app").scrollTop=0}
+const tp=(n,f,g,k)=>{let s="";for(let i=0;i<n;i++)s+=`<div class="part ${i<f?"blue":i<f+(g||0)?(k||"gold"):""}"></div>`;return `<div class="dg" style="width:min(560px,100%)">${whole("m")}<div class="tape">${s}</div></div>`};
+const ex=h=>`<div class="expr" style="margin-top:10px">${h}</div>`;
+const bf=(hn,hd)=>`<div class="bfw"><span class="fr big"><i class="nm${hn?"":" dim"}">2</i><i class="dm${hd?"":" dim"}">3</i></span><span class="lbs"><b class="lb n${hn?"":" off"}">← 分子（ぶんし）</b><b class="lb d${hd?"":" off"}">← 分母（ぶんぼ）</b></span></div>`;
+const nline=()=>{const n=3,M=6;let h="";for(let i=0;i<=M;i++){const x=i/M*100,e=i%n===0;h+=`<i class="tick${e?" big":""}" style="left:${x}%"></i><span class="tl up" style="left:${x}%;font-size:${e?24:20}px">${i===0?"0":e?i/n:F(i+"/"+n)}</span>`}return `<div class="nl" style="width:min(600px,94%)"><div class="line">${h}</div></div>`};
+const LP=[
+{t:"やあ！ ぼくは サンくん。これから 分数の ことを いっしょに 見ていこう。ゆっくり 読んでね！",f:()=>`<div style="width:130px">${sun()}</div>`},
+{pg:"p.39",t:"1mの テープを 切ると、1mより みじかい 長さが できるよね。この 長さは どう あらわすのかな？ そんな ときに 分数を つかうよ。",f:()=>tp(3,1)},
+{pg:"p.39",t:"1mを おなじ 長さに 3つに 分けた 1つ分は、1/3m と かくよ。「3分の1メートル」と 読むんだ。",f:()=>tp(3,1)+ex(F("1/3")+" m")},
+{pg:"p.40",term:"分数",t:"1/3 や 2/3 の ような 数を、分数と いうよ。",f:()=>ex(F("1/3")+"　"+F("2/3")+"　"+F("5/6"))},
+{pg:"p.40",term:"分母",t:"分数の 下の 数を 分母と いうよ。分母は、1mを 何こに 分けたかを あらわすんだ。ここでは 3こだね。",f:()=>bf(false,true)+tp(3,2)},
+{pg:"p.40",term:"分子",t:"上の 数は 分子。分けた うちの 何こ分かを あらわすよ。色の ついた 2こ分だから、分子は 2。",f:()=>bf(true,true)+tp(3,2)},
+{pg:"p.40",t:"分数は、分母から 読むよ。2/3 は「3分の2」。かならず 下の 数が さきだよ。",f:()=>ex(F("2/3")+"　→　3分の2")},
+{pg:"p.40",t:"1/3mが 2こ分で 2/3m。分子は「1/3mの 何こ分か」も あらわしているよ。",f:()=>tp(3,2)+ex(F("1/3")+"m が 2こ分 ＝ "+F("2/3")+"m")},
+{pg:"p.40・43",t:"分母と 分子が おなじ ときは、ぜんぶ 合わせた 大きさ。3/3m は 1mと おなじ 長さだよ。",f:()=>tp(3,3)+ex(F("3/3")+" ＝ 1")},
+{pg:"p.44",t:"線の 上にも あらわせるよ。右に いくほど 大きい 数。1より 大きい 分数も あるんだ。",f:nline},
+{pg:"p.45",t:"分母が おなじ ときは、分子が 大きい ほうが 大きいよ。3/8 より 5/8 の ほうが 大きいんだ。",f:()=>tp(8,3)+tp(8,5,0,"gold").replace(/blue/g,"gold")+ex(F("3/8")+" ＜ "+F("5/8"))},
+{pg:"p.46",t:"分母が おなじ たし算は、1/5が 何こ分かを たすよ。2こ分と 1こ分で 3こ分。分母は そのままだよ。",f:()=>tp(5,2,1,"gold")+ex(F("2/5")+" ＋ "+F("1/5")+" ＝ "+F("3/5"))},
+{pg:"p.47",t:"ひき算も おなじ。3こ分から 1こ分を とって 2こ分。分母は そのままだよ。",f:()=>tp(5,2,1,"cut")+ex(F("3/5")+" － "+F("1/5")+" ＝ "+F("2/5"))},
+{end:1,t:"これで じゅんびは ばっちり！ おぼえた ことばを つかって、ステージに ちょうせん しよう！",f:()=>`<div style="text-align:center"><div style="width:90px;margin:0 auto">${sun()}</div><div style="margin-top:8px;font-size:22px">おぼえた ことば</div>${["分数","分母","分子"].map(x=>`<span class="chip2 big">${x}</span>`).join("")}</div>`}];
+let lp=0,learned=[];
+function startLearn(){startLearnAt(0)}
+function startLearnAt(i){lp=i;learned=LP.slice(0,i).filter(p=>p.term).map(p=>p.term);show("learn");lrender()}
+const PG2S={"p.39〜41":0,"p.42":1,"p.43〜45":2,"p.46〜47":3},SUG=[[4,5,7],[4,5,7],[9,10,8],[11,12]],LNM={4:"分母",5:"分子",7:"こ分",8:"1になる分数",9:"数の線",10:"大きさくらべ",11:"たし算",12:"ひき算"};
+let wrongBy=[0,0,0,0];
+function advice(){const w=L()-score,a=$("adv");if(w<3){a.classList.add("hidden");return}
+ let m=0;wrongBy.forEach((c,i)=>{if(c>wrongBy[m])m=i});const pgs=SUG[m];
+ a.innerHTML=`📖 おしい ところが あったよ。<br>「まずはここを読もう」の ${pgs.map(i=>`「${LNM[i]}」`).join("")}を 読んでみよう。<br>`+pgs.map(i=>`<button class="btn" onclick="startLearnAt(${i})">${LNM[i]}を 読む</button>`).join("");a.classList.remove("hidden")}
+function lrender(){const p=LP[lp];if(p.term&&!learned.includes(p.term))learned.push(p.term);
+ $("lfig").innerHTML=p.f();$("lcnt").textContent=`${lp+1} / ${LP.length}`;$("lpg").textContent=p.pg?`📖 教科書 ${p.pg}`:"";
+ $("lchips").innerHTML="おぼえた ことば："+(learned.length?learned.map((x,i)=>`<span class="chip2${i===learned.length-1&&p.term===x?" pop":""}">${x}</span>`).join(""):"<small>まだ ないよ</small>");
+ $("lprev").classList.toggle("hidden",lp===0);$("lnext").textContent=p.end?"ステージえらびへ ▶":"つぎへ ▶";
+ typeIt(p.t)}
+function typeIt(t){clearTimeout(ltm);const tk=t.match(/\d+\/\d+|[\s\S]/gu);let i=0;$("ltxt").innerHTML="";
+ const go=()=>{i++;$("ltxt").innerHTML=F(tk.slice(0,i).join(""));if(i<tk.length)ltm=setTimeout(go,28)};go();$("ltxt").onclick=()=>{clearTimeout(ltm);$("ltxt").innerHTML=F(t)}}
+function lnext(){if(LP[lp].end){clearTimeout(ltm);goHome()}else{lp++;lrender()}}
+function lprev(){if(lp>0){lp--;lrender()}}
+
+function goHome(){clearTimeout(ltm);show("home")}
+function startStage(i){si=i;qi=0;score=0;hinted=false;streak=0;best=0;wrongBy=[0,0,0,0];stages[i].qs=stages[i].mk();show("game");render()}
+function whole(u){return `<div class="whole"><i></i><b>1${u}</b><i></i></div>`}
+function tape(d){let s="";for(let i=0;i<d.n;i++){let c="";if(d.t==="add")c=i<d.f?"blue":i<d.f+d.g?"gold":"";else if(d.t==="sub")c=i<d.f-d.g?"blue":i<d.f?"cut":"";else c=i<d.f?"blue":"";s+=`<div class="part ${c}"></div>`}
+ let lg=d.t==="add"?'<span><i class="dot" style="background:#79cdf3"></i>もとの分</span><span><i class="dot" style="background:#ffd36b"></i>たす分</span>':d.t==="sub"?'<span><i class="dot" style="background:#79cdf3"></i>のこる分</span><span><i class="dot" style="background:repeating-linear-gradient(135deg,#f6a9b8 0 3px,#fff 3px 6px)"></i>とる分</span>':'<span><i class="dot" style="background:#79cdf3"></i>色のついた分</span>';
+ let cap=d.t==="add"?"1つめと2つめを あわせるよ":d.t==="sub"?"もとの長さから とるよ":"";
+ return `<div class="dg"><div class="cap">${cap}</div>${whole(d.u)}<div class="tape">${s}</div><div class="leg">${lg}</div></div>`}
+function addsub(d){const n=d.n,add=d.t==="add",e=add?d.f+d.g:d.f-d.g,bx=k=>k/n*1000,X=k=>k/n*100,Y=125;
+ const L=(a,b,w,c,x)=>`<line x1="${a}" y1="${b[0]}" x2="${b[1]}" y2="${b[2]}" stroke="${c}" stroke-width="${w}" vector-effect="non-scaling-stroke"${x||""}/>`;
+ const seg=(a,b,c)=>`<line x1="${bx(a)}" y1="${Y}" x2="${bx(b)}" y2="${Y}" stroke="${c}" stroke-width="18" vector-effect="non-scaling-stroke"/>`;
+ const arc=(a,b,c,dash)=>`<path d="M${bx(a)} ${Y} Q${(bx(a)+bx(b))/2} 25 ${bx(b)} ${Y}" fill="none" stroke="${c}" stroke-width="5" vector-effect="non-scaling-stroke"${dash?' stroke-dasharray="10 7"':""}/>`;
+ let v=add?seg(0,d.f,"#79cdf3")+seg(d.f,e,"#ffd36b"):seg(0,d.f,"#79cdf3");
+ v+=`<line x1="0" y1="${Y}" x2="1000" y2="${Y}" stroke="#1f2a5a" stroke-width="5" vector-effect="non-scaling-stroke"/>`;
+ for(let i=0;i<=n;i++){const h=i%n===0?20:12;v+=`<line x1="${bx(i)}" y1="${Y-h}" x2="${bx(i)}" y2="${Y+h}" stroke="#1f2a5a" stroke-width="4" vector-effect="non-scaling-stroke"/>`}
+ v+=add?arc(0,d.f,"#2f93c6")+arc(d.f,e,"#d19a1c"):arc(e,d.f,"#d0465e",1);
+ const lab=(k,t,top)=>`<span style="left:${X(k)}%;top:${top}px">${F(t)}</span>`;
+ let h=add?lab(d.f/2,d.f+"/"+n,10)+lab(d.f+d.g/2,d.g+"/"+n,10):lab((e+d.f)/2,d.g+"/"+n,10);
+ h+=lab(0,"0",148)+lab(n,"1"+d.u,148);if(d.f%n)h+=lab(d.f,d.f+"/"+n,148);
+ h+=`<i class="qm" style="left:${X(e)}%;top:${Y}px">?</i>`;
+ const lg=add?'<span><i class="dot" style="background:#79cdf3"></i>もとの分</span><span><i class="dot" style="background:#ffd36b"></i>たす分</span>':'<span><i class="dot" style="background:#79cdf3"></i>もとの長さ</span><span><i class="dot" style="background:#f6a9b8"></i>とる分</span>';
+ return `<div class="dg"><div class="cap">線の左はしが 0、右はしが 1${d.u} だよ</div><div class="as"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" style="width:100%;height:150px;display:block">${v}</svg>${h}</div><div class="leg" style="margin-top:6px">${lg}</div></div>`}
+function visual(d){
+ if(d.t==="add"||d.t==="sub")return addsub(d);
+ if(d.t==="water"){let m="";for(let i=1;i<d.n;i++)m+=`<div class="mk" style="bottom:${i/d.n*100}%"></div>`;return `<div style="text-align:center"><div class="bk"><div class="wt" style="height:${d.f/d.n*100}%"></div>${m}</div><b>1Lます</b></div>`}
+ if(d.t==="line"||d.t==="cmp"){const c=d.t==="cmp",M=d.n*(d.m||1);let h="";
+ for(let i=0;i<=M;i++){const e=i%d.n===0,x=i/M*100;h+=`<i class="tick${e?" big":""}" style="left:${x}%"></i>`;if(e)h+=`<span class="tl ${c?"lo":"up"}" style="left:${x}%">${i/d.n}</span>`}
+ if(c){const same=d.fa===d.fb;[[d.fa,d.a,"#79cdf3"],[d.fb,d.b,"#ffd36b"]].forEach(([k,l,col],i)=>{if(same&&i)return;const x=k/M*100,tx=x>90?80:x<10?20:50,lt=same?F(d.a)+" と "+F(d.b):F(l);h+=`<i class="pt" style="left:${x}%;background:${col}"></i><span class="pl" style="left:${x}%;transform:translateX(-${tx}%)">${lt}</span>`})}
+ else h+=`<span class="ar" style="left:${d.f/M*100}%">↑</span>`;
+ return (c&&!d.pick?`<div class="dg"><div class="expr"><span class="chip" style="background:#79cdf3">${F(d.a)}</span> <b class="bx">□</b> <span class="chip" style="background:#ffd36b">${F(d.b)}</span></div>`:`<div class="dg">`)+`<div class="nl"><div class="line">${h}</div></div></div>`}
+ return tape(d)}
+function render(){const d=stages[si].qs[qi];done=false;ord=Array.from({length:d.o.length},(_,i)=>i).sort(()=>Math.random()-.5);
+ $("sname").textContent=stages[si].name;$("kick").textContent=`もんだい ${qi+1} / ${L()}　📖 教科書 ${d.pg||stages[si].pg}`;$("q").innerHTML=F(d.q);$("vis").innerHTML=visual(d);
+ $("opts").innerHTML="";$("opts").className="opts n"+d.o.length;ord.forEach(k=>{const b=document.createElement("button");b.className="opt";b.innerHTML=F(d.o[k]);b.onclick=()=>answer(k,b);$("opts").appendChild(b)});
+ $("fb").textContent="";$("fb").className="fb";["ex","hb","nbtn"].forEach(x=>$(x).classList.add("hidden"));$("hbtn").classList.remove("hidden");
+ upd(false);$("fill").style.width=qi/L()*100+"%";$("cnt").textContent=`${qi+1} / ${L()}`}
+function stars(el,N=10){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(let i=0;i<N;i++){const s=document.createElement("span"),a=i/N*Math.PI*2,k=70+Math.random()*50;s.className="star";s.textContent=i%3?"⭐":"✨";s.style.left=cx+"px";s.style.top=cy+"px";s.style.setProperty("--dx",Math.cos(a)*k+"px");s.style.setProperty("--dy",Math.sin(a)*k-20+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function answer(k,btn){if(done)return;done=true;const d=stages[si].qs[qi];
+ [...$("opts").children].forEach((b,j)=>{b.disabled=true;if(ord[j]===0)b.classList.add("ok")});
+ if(k===0){score++;streak++;if(streak>best)best=streak;stars(btn,10+Math.min(streak,4)*3);btn.classList.add("pop");$("fb").textContent=streak>=2?`⭐ ${streak}れんぞく！すごいね！`:"⭐ せいかい！すごいね！";$("fb").classList.add("good")}
+ else{streak=0;wrongBy[d.pg!==undefined?PG2S[d.pg]:si]++;btn.classList.add("ng");$("fb").textContent="おしい！ こたえをたしかめよう。";$("fb").classList.add("bad");$("ex").innerHTML=F("💡 "+((d.o.w&&d.o.w[d.o[k]])?d.o.w[d.o[k]]+"<br>":"")+d.e);$("ex").classList.remove("hidden")}
+ upd(k===0);$("hb").classList.add("hidden");$("hbtn").classList.add("hidden");$("nbtn").classList.remove("hidden");$("nbtn").textContent=qi===L()-1?"けっかを見る →":"つぎのもんだい →";$("fill").style.width=(qi+1)/L()*100+"%"}
+function showHint(){hinted=true;$("hb").innerHTML=F("💡 ヒント： "+stages[si].qs[qi].h);$("hb").classList.remove("hidden")}
+function nextQ(){if(qi<stages[si].qs.length-1){qi++;render()}else result()}
+function rankOf(s,h,n){const r=s/n;return s===n&&!h?["SS","すごい！かんぺきだね！"]:r>=.9?["S","やったね！よくできたね！"]:r>=.75?["A","いいね！よくがんばったね！"]:["B","おしい！もういちどやってみよう！"]}
+function result(){show("result");const[r,m]=rankOf(score,hinted,L());$("rtower").innerHTML=tower(score,false);advice();$("rank").textContent=r;$("msg").textContent=m;$("sc").textContent=`${L()}もんちゅう ${score}もん せいかい`+(hinted?"（ヒントをつかったよ）":"")+`　いちばんのれんぞく：${best}`}
+</script></body></html>
